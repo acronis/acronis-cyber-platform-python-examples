@@ -7,7 +7,7 @@
 # ************************************************************
 
 import pprint  		# used for formatting the output of JSON objects received in API responses
-import calendar     # used for datetimes convertions
+import calendar     # used for datetimes conversions
 from datetime import datetime
 
 import os

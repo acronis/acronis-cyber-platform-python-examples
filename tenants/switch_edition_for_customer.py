@@ -44,7 +44,7 @@ if response.ok:
 
         offering_items = json.loads('{"offering_items":[]}')
 
-        # Only 1 location for a csutomer as well only 1 strage of 1 type
+        # Only 1 location for a customer as well as only 1 storage of 1 type
         # ba2976d0-c13e-4661-ae60-b4593583fce2 - Google DR storage for dev-cloud
         filtered_offering_items = [oi for oi in response.json()["items"] if (oi["type"] == 'infra' and oi["infra_id"] != 'ba2976d0-c13e-4661-ae60-b4593583fce2') or (oi["type"] != 'infra')]
         filtered_offering_items = [oi for oi in filtered_offering_items if (oi["type"] == 'feature' and oi["usage_name"].startswith("dr_") and oi["infra_id"] != 'ba2976d0-c13e-4661-ae60-b4593583fce2') or (oi["type"] != 'feature') or not oi["usage_name"].startswith("dr_")]

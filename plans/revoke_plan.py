@@ -57,7 +57,7 @@ if response.ok and "items" in response.json() and len(response.json()["items"]) 
         else:
             pprint.pprint(response.json())
     else:
-        print("There are no plans to applied to a resource.")
+        print("There are no plans applied to a resource.")
         pprint.pprint(response.json())
 else:
     print("There are no resources to revoke a protection plan.")

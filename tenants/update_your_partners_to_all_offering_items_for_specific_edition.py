@@ -49,7 +49,7 @@ if response.ok:
                 )
 
                 if response.ok:
-                    print(f'{child_tenant} - all available offering itemd for {cfg.edition} edition enabled.')
+                    print(f'{child_tenant} - all available offering items for {cfg.edition} edition enabled.')
                 else:
                     pprint.pprint(response.json())
     else:

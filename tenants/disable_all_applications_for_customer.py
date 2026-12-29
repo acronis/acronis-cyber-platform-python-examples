@@ -56,7 +56,7 @@ if response.ok:
                 f'api/2/applications/{application_id}/bindings/tenants/{customer.tenant_id}'
             )
             if response.ok:
-                print(f"The application {application_id} was disable successfully for the tenant {customer.tenant_id}.")
+                print(f"The application {application_id} was disabled successfully for the tenant {customer.tenant_id}.")
             else:
                 pprint.pprint(response.json())
 else:

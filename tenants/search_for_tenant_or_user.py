@@ -29,4 +29,4 @@ response = acronis.get(
 if response.ok:
     print(json.dumps(response.json(), indent=2, sort_keys=True))
 else:
-    print(f"The request was not OK. There is in the error status code: {response.status_code}")
+    print(f"The request was not OK. The error status code is: {response.status_code}")
