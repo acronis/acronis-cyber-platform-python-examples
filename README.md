@@ -8,7 +8,7 @@
 
 !!! note To successfully run samples Python version >= 3.6 is required.
 
-To use those samples in your environment you should have pre-requirements installed.
+To use those samples in your environment you should have prerequisites installed.
 
 ```txt
 requests>=2.22.0
@@ -20,9 +20,9 @@ To install those requirements, you can use provided requirements.txt
 pip install -r requirements.txt
 ```
 
-To use samples, move to the directory which contains the sample you want to run. Than run appropriate python script. They don't need parameters or request them interactively.
+To use samples, move to the directory which contains the sample you want to run. Then run appropriate python script. They don't need parameters or request them interactively.
 
-Most of scripts, just collect parameters and make corresponding API call directly with appropriate HTTP method, API endpoint URI and an authentication token received by Client during initialization based on data in `cyber.platform.cfg.json` file.  Please, check [Code Directory](#code-directory) for scripts descriptions and [The Acronis Cyber Platform API general workflow](#the-acronis-cyber-platform-api-general-workflow) for the flow details. As well, this documents itself provides introduction to base operations with Acronis Cyber Platform API.
+Most of scripts, just collect parameters and make corresponding API call directly with appropriate HTTP method, API endpoint URI and an authentication token received by Client during initialization based on data in `cyber.platform.cfg.json` file.  Please, check [Code Directory](#code-directory) for scripts descriptions and [The Acronis Cyber Platform API general workflow](#the-acronis-cyber-platform-api-general-workflow) for the flow details. As well, this document itself provides introduction to base operations with Acronis Cyber Platform API.
 
 
 ## Code Directory
@@ -31,16 +31,16 @@ Most of scripts, just collect parameters and make corresponding API call directl
 |-----------------------------------|--------------------------|--------------------------
 |`common`|`base_operations.py`    |Contains code basis functions to call the API. As well as other utility functions, base sanity checks need to be performed before the API calls.
 |`common`|`__init__.py`    |Tells `Python` that it's a module directory.
-|`authorization`|`create_api_client.py`   |Creates an API Client (`client_id`, `client_secret`) to generate a JWT token and access the API. The Basic Authentication is used. For Acronis Cyber Protect (Acronis Cyber Cloud 9.0) the Management Console can be used to create an API Client. The result of the script is stored in clear text `api_client.json` file. It's raw answer from the API call. For your solutions, please, implement secured storage for `client_id`, `client_secret` as they are credentials to access the API. The scrip asks for login and password to create an API Client.
+|`authorization`|`create_api_client.py`   |Creates an API Client (`client_id`, `client_secret`) to generate a JWT token and access the API. The Basic Authentication is used. For Acronis Cyber Protect (Acronis Cyber Cloud 9.0) the Management Console can be used to create an API Client. The result of the script is stored in clear text `api_client.json` file. It's raw answer from the API call. For your solutions, please, implement secured storage for `client_id`, `client_secret` as they are credentials to access the API. The script asks for login and password to create an API Client.
 |`authorization`|`issue_access_token.py`     |Issue a JWT token to access the API. The token is expired in 2 hours. During the sanity checks in `base_operations.py` an expiration time for the current token is checked and a token is reissued if needed. The result of the script is stored in clear text `api_token.json` file. It's raw answer from the API call. For your solutions, please, implement secured storage for a JWT token info as they are credentials to access the API.
-|`authorization`|`issue_customer_scoped_token`<br/>`_for_bc.py`|Exchange a JWT token to a customer-scoped token to access protection API functionality. The token is expired as soon as the base token expired. Required to have `customer.json` to exchange a token. Not renewed automatically. Requires to be issued for all operations with plans and resources as they expected to be executed in a customer context.
+|`authorization`|`issue_access_customer_scoped_token`<br/>`_for_bc.py`|Exchange a JWT token to a customer-scoped token to access protection API functionality. The token is expired as soon as the base token expired. Required to have `customer.json` to exchange a token. Not renewed automatically. Requires to be issued for all operations with plans and resources as they expected to be executed in a customer context.
 |`tenants`|`create_partner_tenant_and`<br/>`_assign_specific_edition.py`  |Creates a partner with name _Python Partner RANDOMSTRING v3.0_ and enables all available offering items for them for an edition, specified in json configuration files `cyber.platform.cfg.json` and  `cyber.platform.cfg.defaults.json`.
 |`tenants`|`create_customer_tenant_and`<br>`_assign_specific_edition.py`  |Creates a customer for _Python Partner RANDOMSTRING v3.0_ with name _Python Customer RANDOMSTRING v3.0_ and enables all available offering items for them for an edition, specified in json configuration files `cyber.platform.cfg.json` and  `cyber.platform.cfg.defaults.json`.
 |`tenants`|`create_partner_tenant_and`<br/>`_assign_all_editions_available.py`|Creates a partner with name _Python Partner All Editions RANDOMSTRING v3.0_ and enables all available offering items for all available editions.
 |`tenants`|`create_partner_tenant_and`<br/>`_lock.py`|Creates a partner with name _Python Locked Partner RANDOMSTRING v3.0_ lock/unlock/disable/delete with prompt before operations to check in the Management Console.
 |`tenants`|`disable_all_applications`<br/>`_for_customer.py`|Disable all applications for previously created  _Python Customer RANDOMSTRING v3.0_ customer.
-|`tenants`|`get_trial_end_date_`<br/>`for_customer_legacy.py`|Use version of a customer `pricing` info to identify edn-of-trial date for a customer in the trial state.
-|`tenants`|`get_trial_end_date_`<br/>`for_customer.py`|Use `production_start_date` of a customer `pricing` info to identify edn-of-trial date for a customer in the trial state.
+|`tenants`|`get_trial_end_date_`<br/>`for_customer_legacy.py`|Use version of a customer `pricing` info to identify end-of-trial date for a customer in the trial state.
+|`tenants`|`get_trial_end_date_`<br/>`for_customer.py`|Use `production_start_date` of a customer `pricing` info to identify end-of-trial date for a customer in the trial state.
 |`tenants`|`navigate_through_tenants.py`|Simple implementation of recursive tenant hierarchy browser.
 |`tenants`|`search_for_tenant_or_user.py`|Search for a tenant or user.
 |`tenants`|`switch_edition_for`<br/>`_customer_legacy.py`|Switch editions for a customer _Python Switch Edition Customer RANDOMSTRING v3.0_ using the legacy approach.
@@ -53,20 +53,20 @@ Most of scripts, just collect parameters and make corresponding API call directl
 |`monitoring`|`activities_pagination.py`|Get the list of all activities with pagination.
 |`monitoring`|`alerts_pagination.py`|Get the list of all alerts with pagination.
 |`monitoring`|`tasks_pagination.py`|Get the list of all tasks with pagination.
-|`monitoring`|`get_tasks.py`|Get the list of all tasks competed during the last week.
-|`monitoring`|`get_activities.py`|Get the list of all activities competed during the last week.
-|`monitoring`|`get_alerts.py`|Get the list of all alerts competed during the last week.
+|`monitoring`|`get_tasks.py`|Get the list of all tasks completed during the last week.
+|`monitoring`|`get_activities.py`|Get the list of all activities completed during the last week.
+|`monitoring`|`get_alerts.py`|Get the list of all alerts updated during the last week.
 |`resources`|`create_dynamic_group.py`|Create a dynamic group for resources.
 |`resources`|`get_all_resources_info.py`|Get the list of all resources available in authorization scope.
 |`resources`|`get_all_resources_protection_statuses.py`|Get the list of all resources available in authorization scope with their protection statuses.
 |`plans`|`apply_plan.py`|Apply the first applicable plan for the first resource.
 |`plans`|`base_plan.json`|A backup plan template.
 |`plans`|`create_a_backup_plan.py`|Create a backup plan based on `base_plan.json` template.
-|`plans`|`get_all_plans_info.py`|the the list of all protection plans available in authorization scope.
+|`plans`|`get_all_plans_info.py`|Get the list of all protection plans available in authorization scope.
 |`plans`|`revoke_plan.py`|Revoke the first applicable plan from the first resource.
 |`plans`|`start_plan_execution.py`|Start the first plan for the first resource execution.
-|`reports`|`create_report_retrieve.py`  |Create an one time report to save for the root tenant, wait till its creation and download.
-|`reports`|`create_sku_report_retrieve.py`  |Create an one time report for direct partners and SKU information included to save for the root tenant, wait till its creation and download.
+|`reports`|`create_report_retrieve.py`  |Create a one time report to save for the root tenant, wait till its creation and download.
+|`reports`|`create_sku_report_retrieve.py`  |Create a one time report for direct partners and SKU information included to save for the root tenant, wait till its creation and download.
 |`usage`|`get_tenant_usage.py`    |Gets usage for the root tenant.
 |`users`|`create_user_for_customer`<br/>`_activate_assign`<br/>`_backup_user_role.py`   |Creates a user for _Customer.Bash.Examples.v3_ and activate them by sending an e-mail and assign the `backup_user` role. The script asks for a username and an e-mail to create.
 |`users`|`create_user_for_partner`<br/>`_activate_assign`<br/>`_admin_role.py`   |Creates a user for _Partner.Bash.Examples.v3_ and activate them by sending an e-mail and assign the `partner_admin` role. The script asks for a username and an e-mail to create.
@@ -104,8 +104,8 @@ A `cyber.platform.cfg.json` file example:
 
 ## Create an API Client to access the API
 
-A JWT token with a limited time to life approach is used to securely manage access of any API clients, like our scripts, for the Acronis Cyber Cloud. Using a login and password for a specific user is not a secure and manageable way to create a token, but technically it's possible. Thus, we create an API client with a client id and a client secret to use as credentials to issue a JWT token.
-To create an API Client, we call the `/clients` end-point with POST request specifying in the JSON body of the request a tenant we want to have access to. To authorize this the request, the Basic Authorization with user login and password for Acronis Cyber Cloud is used.
+A JWT token with a limited time to live approach is used to securely manage access of any API clients, like our scripts, for the Acronis Cyber Cloud. Using a login and password for a specific user is not a secure and manageable way to create a token, but technically it's possible. Thus, we create an API client with a client id and a client secret to use as credentials to issue a JWT token.
+To create an API Client, we call the `/clients` end-point with POST request specifying in the JSON body of the request a tenant we want to have access to. To authorize the request, the Basic Authorization with user login and password for Acronis Cyber Cloud is used.
 
 !!! note In Acronis Cyber Cloud 9.0 API Client credentials can be generated in the Management Portal.
 
@@ -151,7 +151,7 @@ else:
     pprint.pprint(response.json())
 ```
 
-!!! note `client_name` value defines the name you will see in the ACC 9.0 Management Console. For real integrations, please, name it carefully to have a way to identify it in a future.
+!!! note `client_name` value defines the name you will see in the ACC 9.0 Management Console. For real integrations, please, name it carefully to have a way to identify it in the future.
 
 ```Python
 # Create an API Client with Basic Authentication
@@ -572,7 +572,7 @@ else:
 ```
 ## Add marks to your API calls for better support
 
-It's technically possibly to identify your API calls as they are connected to your API Client. But still it's required a lot of efforts and hard to find in your Audit log at the Management Portal for your. Thus to better support your development effort it would be a great idea to identify your integrations and API calls somehow. Traditional way to do it in a RESTFul word is using the `User-Agent` header.
+It's technically possible to identify your API calls as they are connected to your API Client. But still it's required a lot of efforts and hard to find in your Audit log at the Management Portal for you. Thus to better support your development effort it would be a great idea to identify your integrations and API calls somehow. Traditional way to do it in a RESTful world is using the `User-Agent` header.
 
 There are common recommendations how to build your `User-Agent` header:
 

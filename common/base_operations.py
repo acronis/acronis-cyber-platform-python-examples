@@ -177,7 +177,7 @@ class Config:
             with open(os.path.join(base_path, 'api_customer_scoped_token.json')) as api_token_file:
                 self.__api_scoped_token = json.load(api_token_file)
         else:
-            print("Warning: There is no any customer scoped token. Please, issue if need.")
+            print("Warning: There is no customer scoped token. Please, issue if needed.")
 
     def __issue_token(self):
         if os.path.exists(os.path.join(base_path, 'api_client.json')):
